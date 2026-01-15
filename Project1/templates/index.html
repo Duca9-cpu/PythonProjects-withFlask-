@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Prodotti Informatica Store{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h1 class="display-6">Ciao {{ nome }}!</h1>
+    <p class="lead">Benvenuto nella Home Page della tua app di acquisto.</p>
+    <p>Vai alla pagina <a href="{{ url_for('prodotti') }}">Prodotti</a> per vedere il catalogo.</p>
+  </div>
+</div>
+{% endblock %}

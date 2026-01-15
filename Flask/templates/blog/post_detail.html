@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ post.title }}</h2>
+  <div class="meta">by {{ post.author or 'Anonimo' }} — {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+  <div class="content">
+    {{ post.content | nl2br }}
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('post_update', post_id=post.id) }}">Modifica</a>
+    <a class="btn btn-danger" href="{{ url_for('post_delete', post_id=post.id) }}">Elimina</a>
+    <a class="btn" href="{{ url_for('index') }}">Torna alla lista</a>
+  </div>
+{% endblock %}

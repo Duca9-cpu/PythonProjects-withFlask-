@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Prodotti - Prodotti Informatica Store{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="p-4 bg-white rounded shadow-sm">
+        <h1>Catalogo Prodotti</h1>
+        <p>Benvenuto, <strong>{{ nome }}</strong> — ecco i nostri prodotti:</p>
+
+        <div class="list-group mb-3">
+
+            {% for prodotto in prodotti %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>ID:</strong> {{ prodotto.id }} <br>
+                        <strong>Nome:</strong> {{ prodotto.nome }}
+                    </div>
+                    <div>
+                        <strong>Prezzo:</strong> <span class="badge bg-primary rounded-pill">{{ prodotto.prezzo }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <a class="btn btn-outline-primary" href="{{ url_for('homepage') }}">Torna alla Home</a>
+    </div>
+</div>
+{% endblock %}

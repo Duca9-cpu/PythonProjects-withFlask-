@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{% if post %}Modifica Post{% else %}Crea Nuovo Post{% endif %}</h2>
+  <form method="post">
+    <label for="title">Titolo</label>
+    <input id="title" name="title" value="{{ post.title if post else '' }}" required>
+    <label for="author">Autore</label>
+    <input id="author" name="author" value="{{ post.author if post else '' }}">
+    <label for="content">Contenuto</label>
+    <textarea id="content" name="content" rows="8" required>{{ post.content if post else '' }}</textarea>
+    <div class="form-actions">
+      <button class="btn" type="submit">Salva</button>
+      <a class="btn" href="{{ url_for('index') }}">Annulla</a>
+    </div>
+  </form>
+{% endblock %}

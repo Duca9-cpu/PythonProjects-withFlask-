@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="actions">
+    <a class="btn" href="{{ url_for('post_create') }}">Nuovo Post</a>
+  </div>
+  <h2>Lista Post</h2>
+  {% if posts %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li>
+          <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a>
+          <div class="meta">by {{ post.author or 'Anonimo' }} — {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Nessun post presente.</p>
+  {% endif %}
+{% endblock %}

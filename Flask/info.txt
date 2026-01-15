@@ -1,0 +1,21 @@
+TEMPLATE
+
+Un template è un file HTML che  contiene segnaposto speciali.
+Questi segnaposto vengono riempiti con dati generati dalla tua applicazione flask prima che la pagina venga inviata al browser.
+
+
+Flask usa il motore di template Jinja2, che permette di inserire variabili, cicli(for), condizioni(if), direttamente nell'HTML
+
+Vantaggi dei template:
+Separazione: Separa la logica Python (nel file app.py) dalla presentazione HTML(file.HTML)
+Dinamicità: Permette di generare HTML diverso in base ai dati.
+Riutilizzo: Puoi creare layout comuni che altre pagine possono estendere.
+
+Come usare i TEMPLATE
+1 Creare la cartella templates
+Flask cerca i templates in una sottocartella specifica chiamata templates all'interno della directory  della mia app.
+/tuo progetto
+|___app.py
+|___templates/
+    |__index.HTML 
+    |__saluto.html
